@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    @page { margin: 14mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  </style>
+<title>API Spec — /api/v1/render</title>
+<style>
+  .doc { max-width: 820px; margin: 0 auto; padding: 38px 44px; }
+  .ep { display: flex; align-items: center; gap: 12px; background: #0f172a; color: #f8fafc; padding: 14px 18px; border-radius: 10px; font-family: ui-monospace, monospace; }
+  .method { background: #10b981; color: #022c22; font-weight: 900; font-size: 12px; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.06em; }
+  .path { font-size: 15px; font-weight: 700; }
+  h1 { font-size: 24px; font-weight: 800; margin: 20px 0 8px; color: #020617; }
+  .auth { display: inline-block; font-size: 12px; font-weight: 700; color: #4338ca; background: #eef2ff; padding: 4px 10px; border-radius: 6px; margin-bottom: 12px; }
+  p { font-size: 13.5px; color: #334155; line-height: 1.6; margin: 0 0 22px; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em; color: #64748b; margin: 20px 0 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border: 1px solid #e2e8f0; padding: 9px 10px; text-align: left; }
+  th { background: #f8fafc; font-weight: 700; }
+  code { font-family: ui-monospace, monospace; font-size: 12px; background: #f1f5f9; padding: 2px 5px; border-radius: 4px; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 8px; font-family: ui-monospace, monospace; font-size: 12.5px; line-height: 1.6; overflow-x: auto; }
+</style></head><body><div class="doc">
+  <div class="ep"><span class="method">POST</span><span class="path">/api/v1/render</span></div>
+  <h1>Render Sandboxed PDF or PNG</h1>
+  <div class="auth">Auth: x402 ($0.05 USDC on Base) OR Bearer rbx_live_...</div>
+  <p>Renders caller-supplied HTML, Markdown, SVG, or a built-in template inside a zero-egress headless browser sandbox.</p>
+  <h2>Request Parameters</h2>
+  <table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>format</code></td><td><code>&quot;pdf&quot; | &quot;png&quot;</code></td><td>No</td><td>Output binary format (default: pdf)</td></tr><tr><td><code>template</code></td><td><code>string</code></td><td>Cond.</td><td>Built-in template ID (e.g. invoice, og-card)</td></tr><tr><td><code>html</code></td><td><code>string</code></td><td>Cond.</td><td>Raw HTML markup (max 512 KiB, external URLs blocked)</td></tr><tr><td><code>markdown</code></td><td><code>string</code></td><td>Cond.</td><td>Markdown document converted to clean styled HTML</td></tr>
+  </tbody></table>
+  <h2>Response Example</h2>
+  <pre>HTTP/1.1 200 OK
+Content-Type: application/pdf
+X-RenderBox-Version: 0.2.0
+X-Payment-Response: &lt;base64-receipt&gt;</pre>
+</div></body></html>

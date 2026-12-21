@@ -1,0 +1,39 @@
+{
+  "name": "renderbox-mcp-templates",
+  "version": "0.2.0",
+  "description": "Zero-dependency Node.js MCP stdio bridge, CLI client, and 10 zero-egress HTML/CSS PDF & PNG templates for RenderBox x402.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Hype Support <jimmywosupport@proton.me>",
+  "homepage": "https://renderbox-x402.hype-support.workers.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jimmyhype/renderbox-mcp-templates.git"
+  },
+  "bin": {
+    "renderbox-mcp": "./bin/renderbox-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "templates/",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "x402",
+    "mcp",
+    "cloudflare-workers",
+    "html-to-pdf",
+    "headless-chrome",
+    "ai-agents",
+    "usdc",
+    "templates"
+  ],
+  "scripts": {
+    "test": "node --test test/cli.test.mjs"
+  }
+}

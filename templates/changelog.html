@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    @page { margin: 14mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  </style>
+<title>Changelog v0.2.0</title>
+<style>
+  .wrap { max-width: 780px; margin: 0 auto; padding: 40px 44px; }
+  .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 18px; }
+  h1 { margin: 0; font-size: 26px; font-weight: 800; color: #020617; }
+  .ver { font-family: ui-monospace, monospace; font-size: 14px; font-weight: 800; background: #0f172a; color: #38bdf8; padding: 6px 14px; border-radius: 999px; }
+  .date { font-size: 13px; color: #64748b; margin-top: 6px; }
+  .sum { margin: 20px 0 26px; font-size: 14px; color: #334155; background: #f8fafc; padding: 14px 18px; border-radius: 8px; border: 1px solid #e2e8f0; line-height: 1.6; }
+  .grp { margin-bottom: 22px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 6px; margin-bottom: 8px; }
+  ul { margin: 0; padding-left: 20px; font-size: 13.5px; color: #1e293b; line-height: 1.65; }
+  li { margin: 5px 0; }
+</style></head><body><div class="wrap">
+  <div class="top"><div><h1>RenderBox x402 Release Notes</h1><div class="date">Released 2026-12-21</div></div><div class="ver">v0.2.0</div></div>
+  <div class="sum">Production launch of the zero-egress headless rendering engine with dual-track x402 + USDC billing and native MCP.</div>
+  <div class="grp"><span class="tag" style="color:#047857;background:#d1fae5;">Added</span><ul><li>10 built-in zero-egress HTML/CSS templates for PDF &amp; PNG generation.</li><li>Remote Streamable HTTP MCP endpoint (/mcp) with 4 agent-ready tools.</li><li>Dual-track billing: native HTTP 402 x402 ($0.05 USDC) + self-custody USDC credit packs.</li></ul></div>
+  <div class="grp"><span class="tag" style="color:#1d4ed8;background:#dbeafe;">Improved</span><ul><li>Strict CSP + request blocking guarantees zero external network egress during rendering.</li><li>Automatic credit refund if upstream browser rendering returns 429 or 5xx.</li></ul></div>
+  <div class="grp"><span class="tag" style="color:#b45309;background:#fef3c7;">Fixed</span><ul><li>Hardened Markdown sanitizer against raw HTML and external image URL injection.</li></ul></div>
+</div></body></html>

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.jimmyhype/renderbox-mcp-templates",
+  "description": "Zero-egress headless HTML, Markdown, SVG, and template to PDF & PNG rendering MCP server powered by Cloudflare Browser Run, native x402 USDC micropayments, and 10 built-in templates.",
+  "version": "0.2.0",
+  "repository": {
+    "url": "https://github.com/jimmyhype/renderbox-mcp-templates",
+    "source": "github"
+  },
+  "websiteUrl": "https://renderbox-x402.hype-support.workers.dev",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://renderbox-x402.hype-support.workers.dev/mcp"
+    }
+  ]
+}

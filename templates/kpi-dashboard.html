@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    @page { margin: 14mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  </style>
+<title>KPI Dashboard</title>
+<style>
+  html, body { width: 1200px; height: 675px; overflow: hidden; background: #020617; color: #f8fafc; }
+  .wrap { width: 1200px; height: 675px; padding: 44px 52px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(160deg, #020617 0%, #0f172a 100%); }
+  .hdr { display: flex; justify-content: space-between; align-items: center; }
+  .hdr h1 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+  .period { font-size: 14px; font-weight: 600; color: #94a3b8; background: #1e293b; padding: 7px 14px; border-radius: 8px; border: 1px solid #334155; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 24px 0; }
+  .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; padding: 20px 22px; }
+  .k-lbl { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; }
+  .k-val { font-size: 32px; font-weight: 800; margin: 8px 0 8px; color: #f8fafc; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .pos { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+  .neg { background: rgba(244, 63, 94, 0.16); color: #fb7185; }
+  .chart-box { background: #0b1224; border: 1px solid #1e293b; border-radius: 14px; padding: 18px 24px 10px; }
+  .chart-title { font-size: 13px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+</style></head><body><div class="wrap">
+  <div class="hdr"><h1>RenderBox x402 — Weekly Telemetry</h1><div class="period">Dec 14 – Dec 21, 2026</div></div>
+  <div class="kpis"><div class="card"><div class="k-lbl">Total Renders</div><div class="k-val">14,820</div><span class="pill pos">+38.4%</span></div><div class="card"><div class="k-lbl">x402 Revenue</div><div class="k-val">$741.00</div><span class="pill pos">+52.1%</span></div><div class="card"><div class="k-lbl">Median Latency</div><div class="k-val">1.42s</div><span class="pill pos">-11.0%</span></div><div class="card"><div class="k-lbl">Egress Blocked</div><div class="k-val">100%</div><span class="pill pos">0 leaks</span></div></div>
+  <div class="chart-box">
+    <div class="chart-title">Daily Render Throughput</div>
+    <svg viewBox="0 0 1050 250" width="100%" height="245" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#6366f1"/></linearGradient></defs>
+      <line x1="25" y1="210" x2="1025" y2="210" stroke="#334155" stroke-width="1"/>
+      <rect x="40" y="129" width="119" height="81" rx="8" fill="url(#barGrad)" />
+            <text x="99.5" y="121" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="700">42</text>
+            <text x="99.5" y="236" text-anchor="middle" fill="#94a3b8" font-size="13">Mon</text><rect x="177" y="98" width="119" height="112" rx="8" fill="url(#barGrad)" />
+            <text x="236.5" y="90" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="700">58</text>
+            <text x="236.5" y="236" text-anchor="middle" fill="#94a3b8" font-size="13">Tue</text><rect x="314" y="85" width="119" height="125" rx="8" fill="url(#barGrad)" />
+            <text x="373.5" y="77" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="700">65</text>
+            <text x="373.5" y="236" text-anchor="middle" fill="#94a3b8" font-size="13">Wed</text><rect x="451" y="67" width="119" height="143" rx="8" fill="url(#barGrad)" />
+            <text x="510.5" y="59" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="700">74</text>
+            <text x="510.5" y="236" text-anchor="middle" fill="#94a3b8" font-size="13">Thu</text><rect x="588" y="40" width="119" height="170" rx="8" fill="url(#barGrad)" />
+            <text x="647.5" y="32" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="700">88</text>
+            <text x="647.5" y="236" text-anchor="middle" fill="#94a3b8" font-size="13">Fri</text><rect x="725" y="58" width="119" height="152" rx="8" fill="url(#barGrad)" />
+            <text x="784.5" y="50" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="700">79</text>
+            <text x="784.5" y="236" text-anchor="middle" fill="#94a3b8" font-size="13">Sat</text><rect x="862" y="25" width="119" height="185" rx="8" fill="url(#barGrad)" />
+            <text x="921.5" y="17" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="700">96</text>
+            <text x="921.5" y="236" text-anchor="middle" fill="#94a3b8" font-size="13">Sun</text>
+    </svg>
+  </div>
+</div></body></html>
