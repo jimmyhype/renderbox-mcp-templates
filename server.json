@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.jimmyhype/renderbox-mcp-templates",
   "title": "RenderBox x402",
-  "description": "Zero-egress HTML, Markdown, SVG & template to PDF/PNG MCP server via Base x402 USDC.",
-  "version": "0.2.0",
+  "description": "Zero-egress HTML/Markdown/SVG to PDF & PNG MCP server via Base, Polygon & Solana x402 v2.",
+  "version": "0.3.0",
   "repository": {
     "url": "https://github.com/jimmyhype/renderbox-mcp-templates",
     "source": "github"

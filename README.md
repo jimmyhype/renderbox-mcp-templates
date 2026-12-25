@@ -1,10 +1,10 @@
-# RenderBox x402 — MCP Client & Zero-Egress HTML/CSS Templates (`v0.2.0`)
+# RenderBox x402 — MCP Client & Zero-Egress HTML/CSS Templates (`v0.3.0`)
 
 [![Live Service](https://img.shields.io/badge/Live-renderbox--x402.hype--support.workers.dev-0ea5e9)](https://renderbox-x402.hype-support.workers.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-6366f1.svg)](#)
 
-Zero-dependency **Node.js MCP stdio bridge**, **CLI renderer**, and **10 ready-to-use zero-egress HTML/CSS templates** for [**RenderBox x402**](https://renderbox-x402.hype-support.workers.dev) — a strict zero-egress headless HTML/Markdown/SVG to PDF & PNG rendering engine built on Cloudflare Workers & Browser Run by **Hype Support**.
+Zero-dependency **Node.js MCP stdio bridge**, **x402 v2 CLI renderer**, and **10 ready-to-use zero-egress HTML/CSS templates** for [**RenderBox x402**](https://renderbox-x402.hype-support.workers.dev) — a strict zero-egress headless HTML/Markdown/SVG to PDF & PNG rendering engine built on Cloudflare Workers & Browser Run by **Hype Support**.
 
 ---
 
@@ -14,9 +14,10 @@ Traditional headless browser APIs fetch arbitrary external URLs, creating SSRF, 
 
 - **Live Production Endpoint**: `https://renderbox-x402.hype-support.workers.dev`
 - **Free Live Playground**: 5 watermarked renders/day per IP at `/api/playground/render`
-- **Native x402 Pay-Per-Call**: `$0.05 USDC` on Base (`POST /api/v1/render`, settles only after render succeeds)
-- **Self-Custody USDC Prepaid Packs**: `$9 USDC` (300 renders) or `$29 USDC` (1,500 renders) on Base or Polygon (`POST /api/orders`)
-- **Discovery**: [`/.well-known/x402.json`](https://renderbox-x402.hype-support.workers.dev/.well-known/x402.json) | [`/openapi.json`](https://renderbox-x402.hype-support.workers.dev/openapi.json) | [`/llms.txt`](https://renderbox-x402.hype-support.workers.dev/llms.txt)
+- **Native x402 v2 Pay-Per-Call**: `$0.05 USDC` on **Base (`eip155:8453`)**, **Polygon (`eip155:137`)**, or **Solana (`solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`)** via PayAI Facilitator (`PAYMENT-REQUIRED` / `PAYMENT-SIGNATURE`, with `X-PAYMENT` v1 compatibility). Settles only after render succeeds.
+- **Native HTTP 402 on `/mcp`**: Unpaid MCP paid tool invocations return real HTTP 402 + `PAYMENT-REQUIRED` header + JSON-RPC 2.0 error.
+- **Self-Custody USDC Prepaid Packs**: `$9 USDC` (300 renders) or `$29 USDC` (1,500 renders) on **Base**, **Polygon**, or **Solana** (`POST /api/orders`) via direct exact-amount transfer (zero `approve()`).
+- **Discovery**: [`/.well-known/x402`](https://renderbox-x402.hype-support.workers.dev/.well-known/x402) | [`/.well-known/x402.json`](https://renderbox-x402.hype-support.workers.dev/.well-known/x402.json) | [`/openapi.json`](https://renderbox-x402.hype-support.workers.dev/openapi.json) | [`/llms.txt`](https://renderbox-x402.hype-support.workers.dev/llms.txt)
 
 ---
 
@@ -41,22 +42,22 @@ Connect Claude Desktop, Cursor, Windsurf, or any Streamable HTTP MCP client dire
 | Tool | Auth Required | Description |
 | --- | --- | --- |
 | `list_templates` | Free | Lists all 10 built-in templates and sample JSON payloads |
-| `render_template_to_pdf` | Bearer / x402 | Renders a built-in template + JSON data to clean base64 PDF |
-| `render_html_to_pdf` | Bearer / x402 | Renders raw HTML or Markdown to clean base64 PDF |
-| `render_card_to_png` | Bearer / x402 | Renders OG cards, KPI cards, SVG, or HTML to base64 PNG |
+| `render_template_to_pdf` | Bearer / x402 v2 | Renders a built-in template + JSON data to clean base64 PDF (HTTP 402 when unpaid) |
+| `render_html_to_pdf` | Bearer / x402 v2 | Renders raw HTML or Markdown to clean base64 PDF (HTTP 402 when unpaid) |
+| `render_card_to_png` | Bearer / x402 v2 | Renders OG cards, KPI cards, SVG, or HTML to base64 PNG (HTTP 402 when unpaid) |
 
 ---
 
 ## Option 2: Zero-Dependency Local Stdio MCP Bridge
 
-For clients that require local `stdio` MCP servers:
+For clients that require local `stdio` MCP servers (supports prepaid Bearer key OR x402 v2 `PAYMENT-SIGNATURE` via `RENDERBOX_X402_SIGNATURE`):
 
 ```json
 {
   "mcpServers": {
     "renderbox": {
-      "command": "node",
-      "args": ["/path/to/renderbox-mcp-templates/bin/renderbox-mcp.mjs", "serve"],
+      "command": "npx",
+      "args": ["-y", "renderbox-mcp-templates", "serve"],
       "env": {
         "RENDERBOX_API_KEY": "rbx_live_YOUR_KEY"
       }
@@ -71,23 +72,29 @@ For clients that require local `stdio` MCP servers:
 
 ```bash
 # List all 10 zero-egress HTML/CSS templates
-node bin/renderbox-mcp.mjs templates
+npx renderbox-mcp-templates templates
 
 # Render a free watermarked PDF invoice via Playground (no key required)
-node bin/renderbox-mcp.mjs render --template invoice --format pdf --out invoice.pdf --playground
+npx renderbox-mcp-templates render --template invoice --format pdf --out invoice.pdf --playground
 
 # Render a clean unwatermarked OG social card PNG using a prepaid API key
-RENDERBOX_API_KEY=rbx_live_... node bin/renderbox-mcp.mjs render \
+RENDERBOX_API_KEY=rbx_live_... npx renderbox-mcp-templates render \
   --template og-card \
   --format png \
-  --data '{"title":"Shipped v0.2.0","badge":"LAUNCH"}' \
+  --data '{"title":"Shipped v0.3.0","badge":"x402 v2"}' \
   --out og.png
 
+# Render using an x402 v2 PAYMENT-SIGNATURE payload (Base / Polygon / Solana USDC)
+RENDERBOX_X402_SIGNATURE="<base64-x402-v2-payload>" npx renderbox-mcp-templates render \
+  --template invoice \
+  --format pdf \
+  --out invoice.pdf
+
 # Render a local Markdown file to PDF
-node bin/renderbox-mcp.mjs render --markdown README.md --format pdf --out readme.pdf --playground
+npx renderbox-mcp-templates render --markdown README.md --format pdf --out readme.pdf --playground
 
 # Check remaining prepaid credits
-RENDERBOX_API_KEY=rbx_live_... node bin/renderbox-mcp.mjs credits
+RENDERBOX_API_KEY=rbx_live_... npx renderbox-mcp-templates credits
 ```
 
 ---
