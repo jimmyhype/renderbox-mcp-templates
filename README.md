@@ -1,5 +1,7 @@
 # RenderBox x402 — MCP Client & Zero-Egress HTML/CSS Templates (`v0.3.0`)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-jimmyhype-renderbox-mcp-templates-05236cf3/badge.svg)](https://www.tensorblock.co/mcp/servers/github-jimmyhype-renderbox-mcp-templates-05236cf3)
+
 [![Live Service](https://img.shields.io/badge/Live-renderbox--x402.hype--support.workers.dev-0ea5e9)](https://renderbox-x402.hype-support.workers.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-6366f1.svg)](#)
