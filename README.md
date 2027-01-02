@@ -152,6 +152,15 @@ All 10 templates are 100% self-contained with inline CSS, system typography, inl
 npm test
 ```
 
+## Glama MCP Server Listing
+
+[![RenderBox MCP Templates MCP server](https://glama.ai/mcp/servers/jimmyhype/renderbox-mcp-templates/badge)](https://glama.ai/mcp/servers/jimmyhype/renderbox-mcp-templates)
+
+Listed on Glama: [glama.ai/mcp/servers/jimmyhype/renderbox-mcp-templates](https://glama.ai/mcp/servers/jimmyhype/renderbox-mcp-templates). You can use the listing to:
+
+- browse the server's tools and check its quality score
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
+
 ## Contact & License
 
 MIT License &copy; 2026 **Hype Support** (`jimmywosupport@proton.me`).
